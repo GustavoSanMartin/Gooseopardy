@@ -1,431 +1,371 @@
 {
-  "single": [
-    {
-      "name": "Animal Kingdom",
-      "clues": [
+    "single": [
         {
-          "question": "This is the largest mammal currently living on Earth.",
-          "answer": "Blue Whale",
-          "isDailyDouble": false,
-          "value": 200
+            "name": "WORLD CAPITALS",
+            "clues": [
+                {
+                    "question": "The Eiffel Tower and the Louvre Museum are major landmarks in this European capital.",
+                    "answer": "What is Paris?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This Canadian capital sits along the Ottawa River on the border of Ontario and Quebec.",
+                    "answer": "What is Ottawa?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Located on the island of Honshu, this city became Japan's capital in 1868.",
+                    "answer": "What is Tokyo?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This South American capital sits at over 9,300 feet in the Andes, making it one of the highest administrative capitals in the world.",
+                    "answer": "What is Quito?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Once known as Christiania, this Nordic capital hosts the annual Nobel Peace Prize ceremony.",
+                    "answer": "What is Oslo?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "A group of these flightless birds is known as a colony or a waddle.",
-          "answer": "Penguin",
-          "isDailyDouble": false,
-          "value": 400
+            "name": "SCIENCE & NATURE",
+            "clues": [
+                {
+                    "question": "Plants convert sunlight into chemical energy through this green-pigment-driven process.",
+                    "answer": "What is photosynthesis?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "At room temperature, this metallic element with atomic number 80 is a liquid.",
+                    "answer": "What is mercury?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This largest moon of Saturn has a dense atmosphere and lakes of liquid methane.",
+                    "answer": "What is Titan?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Native to the wetlands of the Carolinas, this carnivorous plant snaps shut when tiny trigger hairs are touched twice.",
+                    "answer": "What is a Venus flytrap?",
+                    "isDailyDouble": true
+                },
+                {
+                    "question": "Named after a Danish physicist, this boundary around a black hole marks the point of no return.",
+                    "answer": "What is the event horizon (Schwarzschild radius)?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This big cat is the fastest land animal in the world.",
-          "answer": "Cheetah",
-          "isDailyDouble": false,
-          "value": 600
+            "name": "90s MOVIES",
+            "clues": [
+                {
+                    "question": "In this 1994 Pixar classic—wait, 1995!—Woody and Buzz Lightyear belong to a boy named Andy.",
+                    "answer": "What is Toy Story?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Keanu Reeves plays Neo, a hacker who learns reality is a simulation, in this 1999 sci-fi film.",
+                    "answer": "What is The Matrix?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Bill Murray relives February 2nd over and over in Punxsutawney, Pennsylvania in this 1993 comedy.",
+                    "answer": "What is Groundhog Day?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Jeff Goldblum warns that 'life, uh, finds a way' in this 1993 Steven Spielberg blockbuster.",
+                    "answer": "What is Jurassic Park?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This 1997 Gus Van Sant drama stars Matt Damon as a self-taught math genius working as a janitor at MIT.",
+                    "answer": "What is Good Will Hunting?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This Australian marsupial is known for carrying its young in a pouch.",
-          "answer": "Kangaroo",
-          "isDailyDouble": true,
-          "value": 800
+            "name": "FOOD & DRINK",
+            "clues": [
+                {
+                    "question": "This Italian dessert layers espresso-soaked ladyfingers with sweetened mascarpone cheese and cocoa.",
+                    "answer": "What is tiramisu?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Traditional Japanese sushi rice is seasoned with a mixture of sugar, salt, and this fermented liquid.",
+                    "answer": "What is rice vinegar?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This French mother sauce is made from a white roux whisked into warm milk.",
+                    "answer": "What is béchamel?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Originating in Hong Kong cha chaan teng cafes, these sweet buns have a crunchy, sugary crust resembling a tropical fruit.",
+                    "answer": "What are pineapple buns (bo lo bao)?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This expensive spice is harvested by hand from the crimson stigmas of Crocus sativus flowers.",
+                    "answer": "What is saffron?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This type of cephalopod has three hearts and blue blood.",
-          "answer": "Octopus",
-          "isDailyDouble": false,
-          "value": 1000
+            "name": "TECH & COMPUTING",
+            "clues": [
+                {
+                    "question": "The 'S' in HTTPS stands for this word, indicating encrypted communication.",
+                    "answer": "What is Secure?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Created by Linus Torvalds in 2005, this distributed version control system powers GitHub.",
+                    "answer": "What is Git?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This 3-letter data format uses key-value pairs and arrays and stands for JavaScript Object Notation.",
+                    "answer": "What is JSON?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Named after a 19th-century mathematician, this programming language was designed at Bell Labs in the 1970s by Dennis Ritchie.",
+                    "answer": "What is C?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This 1965 observation states that the number of transistors on an integrated circuit doubles roughly every two years.",
+                    "answer": "What is Moore's Law?",
+                    "isDailyDouble": false
+                }
+            ]
+        },
+        {
+            "name": "COMMON BONDS",
+            "clues": [
+                {
+                    "question": "Grand, Baby Grand, Upright",
+                    "answer": "What are types of pianos?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "King, Queen, Twin, Full",
+                    "answer": "What are mattress sizes?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Lutz, Axel, Salchow, Toe Loop",
+                    "answer": "What are figure skating jumps?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Cumulus, Stratus, Cirrus, Nimbus",
+                    "answer": "What are cloud types?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Oolong, Pu-erh, Matcha, Darjeeling",
+                    "answer": "What are varieties of tea?",
+                    "isDailyDouble": false
+                }
+            ]
         }
-      ]
-    },
-    {
-      "name": "World Geography",
-      "clues": [
+    ],
+    "double": [
         {
-          "question": "This is the capital city of France.",
-          "answer": "Paris",
-          "isDailyDouble": false,
-          "value": 200
+            "name": "ANCIENT HISTORY",
+            "clues": [
+                {
+                    "question": "This Greek philosopher tutored a young Alexander the Great.",
+                    "answer": "Who is Aristotle?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Discovered in 1799, this granodiorite stele enabled scholars to decipher Egyptian hieroglyphs.",
+                    "answer": "What is the Rosetta Stone?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "In 79 AD, the eruption of Mount Vesuvius buried Herculaneum and this Roman city in volcanic ash.",
+                    "answer": "What is Pompeii?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This Carthaginian general famously crossed the Alps with war elephants during the Second Punic War.",
+                    "answer": "Who is Hannibal Barca?",
+                    "isDailyDouble": true
+                },
+                {
+                    "question": "Built during the reign of Emperor Hadrian, this concrete dome in Rome remains the world's largest unreinforced concrete dome.",
+                    "answer": "What is the Pantheon?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This is the largest continent by land area.",
-          "answer": "Asia",
-          "isDailyDouble": false,
-          "value": 400
+            "name": "LITERATURE",
+            "clues": [
+                {
+                    "question": "George Orwell's dystopian novel '1984' introduced the surveillance slogan 'Big Brother is' doing this.",
+                    "answer": "What is watching you?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Captain Ahab obsesses over hunting a giant white sperm whale in this 1851 Herman Melville novel.",
+                    "answer": "What is Moby-Dick?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This Jane Austen novel opens with the famous line about a single man in possession of a good fortune.",
+                    "answer": "What is Pride and Prejudice?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Frank Herbert's 1965 sci-fi epic takes place largely on this desert planet, the only source of melange.",
+                    "answer": "What is Arrakis (Dune)?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This Gabriel García Márquez novel chronicles seven generations of the Buendía family in the town of Macondo.",
+                    "answer": "What is One Hundred Years of Solitude?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This river is often cited as the longest in the world.",
-          "answer": "Nile",
-          "isDailyDouble": false,
-          "value": 600
+            "name": "WORLD GEOGRAPHY",
+            "clues": [
+                {
+                    "question": "This strait separates Asia from North America at their closest points.",
+                    "answer": "What is the Bering Strait?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This largest hot desert in the world spans much of North Africa.",
+                    "answer": "What is the Sahara?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Spanning 14 countries, this river is the second-longest in Europe after the Volga.",
+                    "answer": "What is the Danube?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "This South Korean volcanic island is home to Hallasan, the country's highest mountain.",
+                    "answer": "What is Jeju Island?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Lesotho is a landlocked country completely surrounded by this single nation.",
+                    "answer": "What is South Africa?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This country is both a continent and a nation.",
-          "answer": "Australia",
-          "isDailyDouble": false,
-          "value": 800
+            "name": "ARCHITECTURE & DESIGN",
+            "clues": [
+                {
+                    "question": "This Barcelona basilica designed by Antoni Gaudí has been under construction since 1882.",
+                    "answer": "What is the Sagrada Família?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Frank Lloyd Wright designed this famous Pennsylvania house built directly over a waterfall.",
+                    "answer": "What is Fallingwater?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Characterized by pointed arches, ribbed vaults, and flying buttresses, this medieval style defines Notre-Dame de Paris.",
+                    "answer": "What is Gothic architecture?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Founded by Walter Gropius in Weimar in 1919, this German design school championed 'form follows function.'",
+                    "answer": "What is Bauhaus?",
+                    "isDailyDouble": true
+                },
+                {
+                    "question": "This Finnish architect designed the curved Savoy Vase and pioneered bent-plywood furniture.",
+                    "answer": "Who is Alvar Aalto?",
+                    "isDailyDouble": false
+                }
+            ]
         },
         {
-          "question": "This mountain range contains the highest peak on Earth.",
-          "answer": "Himalayas",
-          "is_daily_double": false,
-          "value": 1000
+            "name": "CLASSICAL MUSIC",
+            "clues": [
+                {
+                    "question": "This Austrian prodigy composed 'Eine kleine Nachtmusik' and 'The Magic Flute.'",
+                    "answer": "Who is Wolfgang Amadeus Mozart?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Antonio Vivaldi's most famous set of violin concertos is named after these four calendar divisions.",
+                    "answer": "What are The Four Seasons?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Despite losing his hearing, this German composer conducted the premiere of his Ninth Symphony in 1824.",
+                    "answer": "Who is Ludwig van Beethoven?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Pyotr Ilyich Tchaikovsky composed the music for 'Swan Lake,' 'Sleeping Beauty,' and this holiday ballet.",
+                    "answer": "What is The Nutcracker?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "Claude Debussy's 'Clair de Lune' is the third movement of this piano suite.",
+                    "answer": "What is Suite bergamasque?",
+                    "isDailyDouble": false
+                }
+            ]
+        },
+        {
+            "name": "BEFORE & AFTER",
+            "clues": [
+                {
+                    "question": "The red-and-white soup brand depicted by Andy Warhol that is also a 2016 sci-fi film about alien linguists.",
+                    "answer": "What is Campbell's Soup Arrival?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "A winged horse from Greek mythology that becomes the legendary detective of Baker Street.",
+                    "answer": "What is Pegasus Sherlock Holmes?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "The iconic San Francisco suspension bridge that shares its name with a classic Kellogg's cereal.",
+                    "answer": "What is Golden Gate Raisin Bran?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "A classic arcade game about a hungry yellow circle that transforms into a 1999 David Fincher movie.",
+                    "answer": "What is Pac-Man Fight Club?",
+                    "isDailyDouble": false
+                },
+                {
+                    "question": "The 1969 Apollo moon-landing commander who becomes a famous French impressionist water-lily painter.",
+                    "answer": "Who is Neil Armstrong Claude Monet?",
+                    "isDailyDouble": false
+                }
+            ]
         }
-      ]
-    },
-    {
-      "name": "Pop Culture",
-      "clues": [
-        {
-          "question": "This singer is known as the 'King of Pop'.",
-          "answer": "Michael Jackson",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "In the Marvel Cinematic Universe, this character is also known as Tony Stark.",
-          "answer": "Iron Man",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This fictional wizard lives at Hogwarts School of Witchcraft and Wizardry.",
-          "answer": "Harry Potter",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This artist released the hit album 'Lemonade' in 2016.",
-          "answer": "Beyoncé",
-          "isDailyDouble": true,
-          "value": 800
-        },
-        {
-          "rightarrow": "This long-running sci-fi series features a TARDIS.",
-          "answer": "Doctor Who",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Food & Drink",
-      "clues": [
-        {
-          "question": "This main ingredient in guacamole is a green fruit.",
-          "answer": "Avocado",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This fermented beverage is often called 'the nectar of the gods' and is made from honey.",
-          "answer": "Mead",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This spice, derived from a flower, is the most expensive in the world by weight.",
-          "answer": "Saffron",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This type of pasta's name translates to 'little worms'.",
-          "answer": "Vermicelli",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "This Japanese dish consists of vinegared rice and various ingredients.",
-          "answer": "Sushi",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Science 101",
-      "clues": [
-        {
-          "question": "This is the chemical symbol for Water.",
-          "answer": "H2O",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This planet is known as the 'Red Planet'.",
-          "answer": "Mars",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This force keeps us grounded on Earth.",
-          "answer": "Gravity",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This part of the cell is often called the 'powerhouse'.",
-          "answer": "Mitochondria",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "This subatomic particle has a negative charge.",
-          "answer": "Electron",
-          "isDailyDouble": true,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "History Buff",
-      "clues": [
-        {
-          "question": "This civilization built the Great Pyramids of Giza.",
-          "answer": "Ancient Egypt",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This US President signed the Emancipation Proclamation.",
-          "answer": "Abraham Lincoln",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This period of history followed the Middle Ages.",
-          "answer": "Renaissance",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This wall fell in 1989, signaling the end of the Cold War.",
-          "answer": "Berlin Wall",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "This French queen is famously (though inaccurately) attributed with saying 'Let them eat cake'.",
-          "answer": "Marie Antoinette",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
+    ],
+    "final": {
+        "category": "AMERICAN TELEVISION",
+        "question": "Debuting in 1964, this quiz show created by Merv Griffin flips traditional trivia on its head by giving contestants the answers first.",
+        "answer": "What is Jeopardy!?"
     }
-  ],
-  "double": [
-    {
-      "name": "Astronomy",
-      "clues": [
-        {
-          "question": "This galaxy is the closest major neighbor to our Milky Way.",
-          "answer": "Andromeda",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "A star that has collapsed under its own gravity to a point of infinite density.",
-          "answer": "Black Hole",
-          "isDailyDouble": true,
-          "value": 400
-        },
-        {
-          "question": "This is the hottest planet in our solar system.",
-          "answer": "Venus",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "The term for a celestial body that orbits a planet.",
-          "answer": "Moon (or Natural Satellite)",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "This phenomenon occurs when the Moon passes between the Earth and the Sun.",
-          "answer": "Solar Eclipse",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Literature Classics",
-      "clues": [
-        {
-          "question": "He wrote the tragedy 'Romeo and Juliet'.",
-          "answer": "William Shakespeare",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This novel begins with the line: 'It was the best of times, it was the worst of times.'",
-          "answer": "A Tale of Two Cities",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This character lives in a whale-sized white obsession in Herman Melville's novel.",
-          "answer": "Captain Ahab",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "In this George Orwell novel, animals take over the farm.",
-          "answer": "Animal Farm",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "This Russian author wrote 'War and Peace'.",
-          "answer": "Leo Tolstoy",
-          "isDailyDouble": true,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "The Periodic Table",
-      "clues": [
-        {
-          "question": "This element is the first on the periodic table.",
-          "answer": "Hydrogen",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This metal is liquid at room temperature.",
-          "answer": "Mercury",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This element is the basis of all organic life.",
-          "answer": "Carbon",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "organism_name": "This gas makes up about 78% of Earth's atmosphere.",
-          "answer": "Nitrogen",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "The atomic number of this noble gas is 2.",
-          "answer": "Helium",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Mythology",
-      "clues": [
-        {
-          "question": "This Greek god is the King of the Gods.",
-          "answer": "Zeus",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This Norse god wields the mighty hammer Mjölnir.",
-          "answer": "Thor",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "In Egyptian mythology, this god has the head of a jackal.",
-          "answer": "Anubis",
-          "isDailyDouble": true,
-          "value": 600
-        },
-        {
-          "question": "This hero completed twelve impossible labors.",
-          "answer": "Hercules",
-          "isDEailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "The three-headed dog that guards the entrance to the Underworld.",
-          "answer": "Cerberus",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Classic Cinema",
-      "clues": [
-        {
-          "question": "This film features the famous line: 'There's no place like home.'",
-          "answer": "The Wizard of Oz",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "He played the role of Vito Corleone in 'The Godfather'.",
-          "answer": "Marlon Brando",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "This Hitchcock film features a famous shower scene.",
-          "answer": "Psycho",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This 1942 film stars Humphrey Bogart as Rick Blaine.",
-          "answer": "Casablanca",
-          "isDailyDouble": false,
-          "value": 800
-        },
-        {
-          "question": "The director of 'Schindler's List' and 'E.T.'",
-          "answer": "Steven Spielberg",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    },
-    {
-      "name": "Sports Legends",
-      "clues": [
-        {
-          "question": "This basketball player is known as 'Air Jordan'.",
-          "answer": "Michael Jordan",
-          "isDailyDouble": false,
-          "value": 200
-        },
-        {
-          "question": "This soccer player has won a record 8 Ballon d'Or awards.",
-          "answer": "Lionel Messi",
-          "isDailyDouble": false,
-          "value": 400
-        },
-        {
-          "question": "He is often called 'The Greatest' in boxing history.",
-          "answer": "Muhammad Ali",
-          "isDailyDouble": false,
-          "value": 600
-        },
-        {
-          "question": "This gymnast won several gold medals, including four in Rio 2016.",
-          "answer": "Simone Biles",
-          "isDailyDouble": true,
-          "value": 800
-        },
-        {
-          "question": "This tennis legend has won 22 Grand Slam women's singles titles.",
-          "answer": "Serena Williams",
-          "isDailyDouble": false,
-          "value": 1000
-        }
-      ]
-    }
-  ],
-  "final": {
-    "category": "Chemical Elements",
-    "question": "What is the only metal that remains liquid at standard room temperature and pressure?",
-    "answer": "Mercury"
-  }
 }
