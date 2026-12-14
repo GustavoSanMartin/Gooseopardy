@@ -1,0 +1,431 @@
+{
+  "single": [
+    {
+      "name": "Animal Kingdom",
+      "clues": [
+        {
+          "question": "This is the largest mammal currently living on Earth.",
+          "answer": "Blue Whale",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "A group of these flightless birds is known as a colony or a waddle.",
+          "answer": "Penguin",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This big cat is the fastest land animal in the world.",
+          "answer": "Cheetah",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This Australian marsupial is known for carrying its young in a pouch.",
+          "answer": "Kangaroo",
+          "isDailyDouble": true,
+          "value": 800
+        },
+        {
+          "question": "This type of cephalopod has three hearts and blue blood.",
+          "answer": "Octopus",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "World Geography",
+      "clues": [
+        {
+          "question": "This is the capital city of France.",
+          "answer": "Paris",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This is the largest continent by land area.",
+          "answer": "Asia",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This river is often cited as the longest in the world.",
+          "answer": "Nile",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This country is both a continent and a nation.",
+          "answer": "Australia",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This mountain range contains the highest peak on Earth.",
+          "answer": "Himalayas",
+          "is_daily_double": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Pop Culture",
+      "clues": [
+        {
+          "question": "This singer is known as the 'King of Pop'.",
+          "answer": "Michael Jackson",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "In the Marvel Cinematic Universe, this character is also known as Tony Stark.",
+          "answer": "Iron Man",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This fictional wizard lives at Hogwarts School of Witchcraft and Wizardry.",
+          "answer": "Harry Potter",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This artist released the hit album 'Lemonade' in 2016.",
+          "answer": "Beyoncé",
+          "isDailyDouble": true,
+          "value": 800
+        },
+        {
+          "rightarrow": "This long-running sci-fi series features a TARDIS.",
+          "answer": "Doctor Who",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Food & Drink",
+      "clues": [
+        {
+          "question": "This main ingredient in guacamole is a green fruit.",
+          "answer": "Avocado",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This fermented beverage is often called 'the nectar of the gods' and is made from honey.",
+          "answer": "Mead",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This spice, derived from a flower, is the most expensive in the world by weight.",
+          "answer": "Saffron",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This type of pasta's name translates to 'little worms'.",
+          "answer": "Vermicelli",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This Japanese dish consists of vinegared rice and various ingredients.",
+          "answer": "Sushi",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Science 101",
+      "clues": [
+        {
+          "question": "This is the chemical symbol for Water.",
+          "answer": "H2O",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This planet is known as the 'Red Planet'.",
+          "answer": "Mars",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This force keeps us grounded on Earth.",
+          "answer": "Gravity",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This part of the cell is often called the 'powerhouse'.",
+          "answer": "Mitochondria",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This subatomic particle has a negative charge.",
+          "answer": "Electron",
+          "isDailyDouble": true,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "History Buff",
+      "clues": [
+        {
+          "question": "This civilization built the Great Pyramids of Giza.",
+          "answer": "Ancient Egypt",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This US President signed the Emancipation Proclamation.",
+          "answer": "Abraham Lincoln",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This period of history followed the Middle Ages.",
+          "answer": "Renaissance",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This wall fell in 1989, signaling the end of the Cold War.",
+          "answer": "Berlin Wall",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This French queen is famously (though inaccurately) attributed with saying 'Let them eat cake'.",
+          "answer": "Marie Antoinette",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    }
+  ],
+  "double": [
+    {
+      "name": "Astronomy",
+      "clues": [
+        {
+          "question": "This galaxy is the closest major neighbor to our Milky Way.",
+          "answer": "Andromeda",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "A star that has collapsed under its own gravity to a point of infinite density.",
+          "answer": "Black Hole",
+          "isDailyDouble": true,
+          "value": 400
+        },
+        {
+          "question": "This is the hottest planet in our solar system.",
+          "answer": "Venus",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "The term for a celestial body that orbits a planet.",
+          "answer": "Moon (or Natural Satellite)",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This phenomenon occurs when the Moon passes between the Earth and the Sun.",
+          "answer": "Solar Eclipse",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Literature Classics",
+      "clues": [
+        {
+          "question": "He wrote the tragedy 'Romeo and Juliet'.",
+          "answer": "William Shakespeare",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This novel begins with the line: 'It was the best of times, it was the worst of times.'",
+          "answer": "A Tale of Two Cities",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This character lives in a whale-sized white obsession in Herman Melville's novel.",
+          "answer": "Captain Ahab",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "In this George Orwell novel, animals take over the farm.",
+          "answer": "Animal Farm",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "This Russian author wrote 'War and Peace'.",
+          "answer": "Leo Tolstoy",
+          "isDailyDouble": true,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "The Periodic Table",
+      "clues": [
+        {
+          "question": "This element is the first on the periodic table.",
+          "answer": "Hydrogen",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This metal is liquid at room temperature.",
+          "answer": "Mercury",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This element is the basis of all organic life.",
+          "answer": "Carbon",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "organism_name": "This gas makes up about 78% of Earth's atmosphere.",
+          "answer": "Nitrogen",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "The atomic number of this noble gas is 2.",
+          "answer": "Helium",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Mythology",
+      "clues": [
+        {
+          "question": "This Greek god is the King of the Gods.",
+          "answer": "Zeus",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This Norse god wields the mighty hammer Mjölnir.",
+          "answer": "Thor",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "In Egyptian mythology, this god has the head of a jackal.",
+          "answer": "Anubis",
+          "isDailyDouble": true,
+          "value": 600
+        },
+        {
+          "question": "This hero completed twelve impossible labors.",
+          "answer": "Hercules",
+          "isDEailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "The three-headed dog that guards the entrance to the Underworld.",
+          "answer": "Cerberus",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Classic Cinema",
+      "clues": [
+        {
+          "question": "This film features the famous line: 'There's no place like home.'",
+          "answer": "The Wizard of Oz",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "He played the role of Vito Corleone in 'The Godfather'.",
+          "answer": "Marlon Brando",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "This Hitchcock film features a famous shower scene.",
+          "answer": "Psycho",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This 1942 film stars Humphrey Bogart as Rick Blaine.",
+          "answer": "Casablanca",
+          "isDailyDouble": false,
+          "value": 800
+        },
+        {
+          "question": "The director of 'Schindler's List' and 'E.T.'",
+          "answer": "Steven Spielberg",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "name": "Sports Legends",
+      "clues": [
+        {
+          "question": "This basketball player is known as 'Air Jordan'.",
+          "answer": "Michael Jordan",
+          "isDailyDouble": false,
+          "value": 200
+        },
+        {
+          "question": "This soccer player has won a record 8 Ballon d'Or awards.",
+          "answer": "Lionel Messi",
+          "isDailyDouble": false,
+          "value": 400
+        },
+        {
+          "question": "He is often called 'The Greatest' in boxing history.",
+          "answer": "Muhammad Ali",
+          "isDailyDouble": false,
+          "value": 600
+        },
+        {
+          "question": "This gymnast won several gold medals, including four in Rio 2016.",
+          "answer": "Simone Biles",
+          "isDailyDouble": true,
+          "value": 800
+        },
+        {
+          "question": "This tennis legend has won 22 Grand Slam women's singles titles.",
+          "answer": "Serena Williams",
+          "isDailyDouble": false,
+          "value": 1000
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Chemical Elements",
+    "question": "What is the only metal that remains liquid at standard room temperature and pressure?",
+    "answer": "Mercury"
+  }
+}

@@ -59,6 +59,17 @@ header h1 {
     font-size: 0.85rem;
 }
 
+#clearBtn {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#clearBtn:hover {
+    background-color: rgba(231, 76, 60, 0.85);
+    border-color: transparent;
+}
+
 #saveBtn {
     background-color: #27ae60;
     color: white;
@@ -71,21 +82,21 @@ header h1 {
 
 .btn:hover {
     transform: scale(1.05);
-    opacity: 0.9;
+    opacity: 0.95;
 }
 
 /* --- Connected Tabs System --- */
 .tabs-container {
     width: 95%;
     max-width: 1600px;
-    margin-top: 30px;
+    margin: 30px auto 40px;
 }
 
 .tabs {
     display: flex;
     justify-content: flex-start;
-    padding-left: 30px;
-    gap: 5px;
+    padding-left: 24px;
+    gap: 6px;
 }
 
 .tab {
@@ -113,11 +124,11 @@ header h1 {
 
 /* --- Main Content Area --- */
 .content-area {
-    width: 95%;
-    max-width: 1600px;
+    width: 100%;
+    box-sizing: border-box;
     background: rgba(0, 8, 107, 0.6);
-    padding: 30px;
-    border-radius: 24px 24px 24px 24px;
+    padding: 25px;
+    border-radius: 24px;
     backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -130,15 +141,17 @@ header h1 {
 /* --- Jeopardy Grid --- */
 .jeopardy-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(6, minmax(220px, 1fr));
+    gap: 16px;
     align-items: start;
+    overflow-x: auto;
+    padding-bottom: 8px;
 }
 
 .column {
     background: rgba(0, 0, 0, 0.2);
     border-radius: 18px;
-    padding: 15px;
+    padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -148,14 +161,15 @@ header h1 {
     text-transform: uppercase;
     font-weight: 400;
     text-align: center;
-    padding: 15px 5px;
-    margin-bottom: 15px;
+    padding: 14px 5px;
+    margin-bottom: 12px;
     border: none;
     border-radius: 12px;
     background: var(--jeopardy-blue-mid);
     color: white;
     font-size: 1.1rem;
     box-sizing: border-box;
+    transition: all 0.2s ease;
 }
 
 .category-name::placeholder {
@@ -163,13 +177,22 @@ header h1 {
     opacity: 1;
 }
 
+.category-name:focus {
+    outline: 2px solid var(--jeopardy-gold);
+    background: var(--jeopardy-blue-light);
+}
+
 /* --- Clue Cards --- */
 .clue-card {
     background: rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 15px;
-    margin-bottom: 15px;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
     border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.clue-card:last-child {
+    margin-bottom: 0;
 }
 
 .clue-header {
@@ -177,15 +200,15 @@ header h1 {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 10px;
-    padding-bottom: 5px;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
 }
 
 .clue-value {
     font-family: 'Anton', sans-serif;
     font-weight: 900;
     color: var(--jeopardy-gold);
-    font-size: 1.4rem;
+    font-size: 1.3rem;
 }
 
 textarea,
@@ -193,7 +216,7 @@ input[type="text"] {
     width: 100%;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 10px;
+    padding: 7px 9px;
     box-sizing: border-box;
     font-family: inherit;
     transition: all 0.2s ease;
@@ -202,14 +225,34 @@ input[type="text"] {
 }
 
 .question-input {
-    min-height: 80px;
+    min-height: 96px;
+    max-height: 180px;
+    field-sizing: content;
     font-family: 'Playfair Display', serif;
-    font-size: 0.95rem;
-    /* Reduced font size */
+    font-size: 0.92rem;
     font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    line-height: 1.35;
+    margin-bottom: 6px;
     resize: vertical;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 204, 0, 0.4) transparent;
+}
+
+.question-input::-webkit-scrollbar {
+    width: 4px;
+}
+
+.question-input::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.question-input::-webkit-scrollbar-thumb {
+    background: rgba(255, 204, 0, 0.4);
+    border-radius: 4px;
+}
+
+.question-input::-webkit-scrollbar-thumb:hover {
+    background: var(--jeopardy-gold);
 }
 
 .answer-input {
@@ -229,16 +272,24 @@ input:focus {
 /* --- Daily Double Badge --- */
 .dd-badge {
     cursor: pointer;
+    user-select: none;
     font-size: 0.75rem;
     font-weight: 900;
-    padding: 2px 8px;
+    padding: 3px 8px;
     border-radius: 6px;
-    color: #666;
+    color: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     transition: all 0.2s ease;
+}
+
+.dd-badge:hover {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.5);
 }
 
 .dd-badge.active {
     background-color: var(--jeopardy-gold);
+    border-color: var(--jeopardy-gold);
     color: var(--jeopardy-blue-dark);
     box-shadow: 0 0 10px var(--jeopardy-gold);
 }

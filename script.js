@@ -1,23 +1,68 @@
-let gameData = {
-    single: createEmptyJeopardySet(100),
-    double: createEmptyJeopardySet(200),
-    final: { category: "", question: "", answer: "" }
-};
+const STORAGE_KEY = 'gooseopardy_autosave_v1';
 
-function createEmptyJeopardySet(multiplier) {
+function createEmptyJeopardySet() {
     return Array.from({ length: 6 }, () => ({
         name: "",
-        clues: Array.from({ length: 5 }, (_, j) => ({
+        clues: Array.from({ length: 5 }, () => ({
             question: "",
             answer: "",
-            isDailyDouble: false,
-            value: (j + 1) * multiplier
+            isDailyDouble: false
         }))
     }));
 }
 
+function getDefaultGameData() {
+    return {
+        single: createEmptyJeopardySet(),
+        double: createEmptyJeopardySet(),
+        final: { category: "", question: "", answer: "" }
+    };
+}
+
+function isValidGameData(data) {
+    return (
+        data &&
+        typeof data === 'object' &&
+        Array.isArray(data.single) &&
+        data.single.length === 6 &&
+        Array.isArray(data.double) &&
+        data.double.length === 6 &&
+        typeof data.final === 'object' &&
+        data.final !== null
+    );
+}
+
+function loadInitialData() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (isValidGameData(parsed)) {
+                return {
+                    single: parsed.single,
+                    double: parsed.double,
+                    final: { category: "", question: "", answer: "", ...parsed.final }
+                };
+            }
+        }
+    } catch (err) {
+        console.warn("Could not restore auto-saved game:", err);
+    }
+    return getDefaultGameData();
+}
+
+let gameData = loadInitialData();
 let isDirty = false;
 let currentTab = 'single';
+
+function markDirty() {
+    isDirty = true;
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
+    } catch (err) {
+        console.warn("Auto-save failed (storage full or unavailable):", err);
+    }
+}
 
 function switchTab(tabName, btnElement) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -39,6 +84,7 @@ function renderGrid(type) {
     const container = document.getElementById('gridContainer');
     container.innerHTML = '';
     const fragment = document.createDocumentFragment();
+    const multiplier = type === 'double' ? 200 : 100;
 
     gameData[type].forEach((cat, catIdx) => {
         const col = document.createElement('div');
@@ -67,7 +113,7 @@ function renderGrid(type) {
 
             const valSpan = document.createElement('span');
             valSpan.className = 'clue-value';
-            valSpan.textContent = `$${clue.value}`;
+            valSpan.textContent = `$${(clueIdx + 1) * multiplier}`;
             headerRow.appendChild(valSpan);
 
             const badge = document.createElement('div');
@@ -124,20 +170,16 @@ function updateFinal(field, value) {
     markDirty();
 }
 
-function markDirty() {
-    isDirty = true;
-}
-
 function exportJSON() {
     const dataStr = JSON.stringify(gameData, null, 2);
     const blob = new Blob([dataStr], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = "gooseopardy_game.json";
     link.click();
-    
+
     URL.revokeObjectURL(url);
     isDirty = false;
 }
@@ -147,7 +189,7 @@ function importJSON(event) {
     const file = fileInput.files[0];
     if (!file) return;
 
-    if (isDirty && !confirm("You have unsaved changes. Load anyway?")) {
+    if (isDirty && !confirm("You have unexported changes. Load anyway?")) {
         fileInput.value = '';
         return;
     }
@@ -156,14 +198,26 @@ function importJSON(event) {
     reader.onload = function (e) {
         try {
             const imported = JSON.parse(e.target.result);
-            if (!Array.isArray(imported.single) || !Array.isArray(imported.double) || typeof imported.final !== 'object') {
+            if (!isValidGameData(imported)) {
                 throw new Error("Invalid Gooseopardy file structure.");
             }
+            // Strip legacy `value` properties if importing an older JSON file
+            const cleanRound = (round) => round.map(cat => ({
+                name: cat.name || "",
+                clues: cat.clues.map(({ question = "", answer = "", isDailyDouble = false }) => ({
+                    question,
+                    answer,
+                    isDailyDouble: Boolean(isDailyDouble)
+                }))
+            }));
+
             gameData = {
-                single: imported.single,
-                double: imported.double,
+                single: cleanRound(imported.single),
+                double: cleanRound(imported.double),
                 final: { category: "", question: "", answer: "", ...imported.final }
             };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
             isDirty = false;
             switchTab(currentTab, document.querySelector('.tab.active'));
             alert("Game loaded successfully!");
@@ -174,6 +228,15 @@ function importJSON(event) {
         }
     };
     reader.readAsText(file);
+}
+
+// Optional: attach to a "Clear Board" button if you add one in HTML
+function resetBoard() {
+    if (!confirm("Clear the entire board and start fresh?")) return;
+    gameData = getDefaultGameData();
+    localStorage.removeItem(STORAGE_KEY);
+    isDirty = false;
+    switchTab(currentTab, document.querySelector('.tab.active'));
 }
 
 window.onbeforeunload = function (e) {

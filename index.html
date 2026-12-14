@@ -18,6 +18,7 @@
     <header>
         <h1>Gooseopardy Builder</h1>
         <div class="controls">
+            <button id="clearBtn" class="btn" onclick="resetBoard()">Clear</button>
             <button id="saveBtn" class="btn" onclick="exportJSON()">Save Game</button>
             <button id="loadBtn" class="btn" onclick="document.getElementById('fileInput').click()">Load Game</button>
             <input type="file" id="fileInput" accept=".json" onchange="importJSON(event)">
