@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gooseopardy Answer</title>
+    <style>
+        :root {
+            --bg: #050a30;
+            --card: #0c1452;
+            --gold: #ffcc00;
+            --green: #69f0ae;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card);
+            border: 2px solid rgba(255, 204, 0, 0.35);
+            border-radius: 20px;
+            padding: 28px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+        .meta {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+        .answer {
+            font-size: 2.1rem;
+            font-weight: 900;
+            color: var(--green);
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+        .question {
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.82);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding-top: 14px;
+        }
+        .waiting {
+            opacity: 0.5;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .status {
+            margin-top: 16px;
+            font-size: 0.78rem;
+            opacity: 0.5;
+        }
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+            background: #e74c3c;
+        }
+        .dot.on { background: #2ecc71; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="waitingMsg" class="waiting">No clue open</div>
+
+        <div id="clueContent" style="display:none; flex-direction:column; gap:14px;">
+            <div id="meta" class="meta">CATEGORY — $0</div>
+            <div>
+                <div class="label">Answer</div>
+                <div id="answerText" class="answer">—</div>
+            </div>
+            <div id="questionText" class="question"></div>
+        </div>
+    </div>
+
+    <div class="status"><span id="dot" class="dot"></span><span id="statusText">Connecting...</span></div>
+
+    <script>
+        const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        let ws = null;
+        let reconnectTimer = null;
+        let wakeCheckTimer = null;
+
+        function setStatus(online, text) {
+            document.getElementById('dot').classList.toggle('on', online);
+            document.getElementById('statusText').textContent = text;
+        }
+
+        function renderClue(clue) {
+            const waiting = document.getElementById('waitingMsg');
+            const content = document.getElementById('clueContent');
+
+            if (!clue || (!clue.answer && !clue.question)) {
+                waiting.style.display = 'block';
+                content.style.display = 'none';
+                return;
+            }
+
+            waiting.style.display = 'none';
+            content.style.display = 'flex';
+
+            const val = clue.value ? ` — $${clue.value}` : '';
+            document.getElementById('meta').textContent = `${clue.category || 'CLUE'}${val}`;
+            document.getElementById('answerText').textContent = clue.answer || '(No answer in JSON)';
+            document.getElementById('questionText').textContent = clue.question || '';
+        }
+
+        function forceReconnect() {
+            clearTimeout(reconnectTimer);
+            clearTimeout(wakeCheckTimer);
+            if (ws) {
+                ws.onclose = null;
+                try { ws.close(); } catch (e) {}
+                ws = null;
+            }
+            connect();
+        }
+
+        function connect() {
+            clearTimeout(reconnectTimer);
+            if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+                return;
+            }
+
+            setStatus(false, 'Connecting...');
+            const socket = new WebSocket(`${wsProtocol}//${location.host}/ws`);
+            ws = socket;
+
+            socket.onopen = () => {
+                if (ws !== socket) return;
+                setStatus(true, 'Live');
+                socket.send(JSON.stringify({ type: 'JOIN_ANSWER' }));
+            };
+
+            socket.onmessage = (event) => {
+                if (ws !== socket) return;
+                clearTimeout(wakeCheckTimer);
+                setStatus(true, 'Live');
+
+                const msg = JSON.parse(event.data);
+                if (msg.type === 'STATE_UPDATE') {
+                    renderClue(msg.activeClue);
+                }
+            };
+
+            socket.onclose = () => {
+                if (ws !== socket) return;
+                clearTimeout(wakeCheckTimer);
+                setStatus(false, 'Reconnecting...');
+                reconnectTimer = setTimeout(connect, 1000);
+            };
+        }
+
+        function handleResume() {
+            if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+                forceReconnect();
+                return;
+            }
+
+            if (ws.readyState === WebSocket.OPEN) {
+                setStatus(false, 'Syncing...');
+                try {
+                    ws.send(JSON.stringify({ type: 'JOIN_ANSWER' }));
+                } catch (e) {
+                    forceReconnect();
+                    return;
+                }
+                // If the socket is silently dead after sleep, reconnect after 1.5s
+                clearTimeout(wakeCheckTimer);
+                wakeCheckTimer = setTimeout(forceReconnect, 1500);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') handleResume();
+        });
+        window.addEventListener('pageshow', handleResume);
+        window.addEventListener('focus', handleResume);
+        window.addEventListener('online', handleResume);
+
+        connect();
+    </script>
+</body>
+</html>

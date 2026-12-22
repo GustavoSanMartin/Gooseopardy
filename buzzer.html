@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gooseopardy Buzzer</title>
+    <style>
+        :root {
+            --blue-dark: #00086b;
+            --blue-mid: #060ce9;
+            --gold: #ffcc00;
+            --green: #1b8a3d;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at center, var(--blue-mid), var(--blue-dark));
+            color: white;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 26px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1, h2 { color: var(--gold); margin-top: 0; letter-spacing: 1px; text-transform: uppercase; }
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.45);
+            color: white;
+            text-align: center;
+            margin-bottom: 14px;
+            font-family: inherit;
+        }
+        textarea {
+            text-align: left;
+            resize: none;
+            font-size: 1.1rem;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+        .primary-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            background: var(--gold);
+            color: var(--blue-dark);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .hidden { display: none !important; }
+
+        /* Main Container for Active Player */
+        #playerShell {
+            width: 100%;
+            height: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            gap: 8px;
+        }
+        .name-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .control-pill {
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: white;
+            color: var(--blue-dark);
+            padding: 2px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+        }
+        .score-pill {
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        /* Standard Buzzer Button */
+        #buzzerView {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+        #buzzerBtn {
+            flex: 1;
+            margin-top: 16px;
+            border-radius: 28px;
+            border: 3px solid rgba(255,255,255,0.15);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.06s ease, background-color 0.12s ease;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+        #buzzerBtn:active { transform: scale(0.97); }
+        .btn-main-text {
+            font-size: 2.3rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+        }
+        .btn-sub-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            opacity: 0.78;
+        }
+
+        #buzzerBtn.locked {
+            background: rgba(15, 23, 66, 0.65);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.45);
+            box-shadow: none;
+        }
+        #buzzerBtn.penalized {
+            background: #3b185f;
+            border-color: rgba(206, 147, 216, 0.65);
+            color: #f3e5f5;
+        }
+        #buzzerBtn.open {
+            background: var(--green);
+            border-color: #69f0ae;
+            color: white;
+            box-shadow: 0 0 35px rgba(105, 240, 174, 0.55);
+        }
+        #buzzerBtn.buzzed {
+            background: var(--gold);
+            border-color: white;
+            color: var(--blue-dark);
+        }
+        #buzzerBtn.lost {
+            background: rgba(20, 26, 46, 0.85);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        #buzzerBtn.lost .btn-main-text {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        #buzzerBtn.lost .btn-sub-text {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Final Gooseopardy Mobile Screen */
+        #finalView {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .category-badge {
+            background: rgba(255, 204, 0, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+        .clue-preview {
+            font-style: italic;
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .status-ok {
+            color: #69f0ae;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Name Join Screen -->
+    <div id="joinView" class="card">
+        <h1>GOOSEOPARDY</h1>
+        <input id="nameInput" type="text" placeholder="Enter your name" maxlength="20" autocomplete="off">
+        <button class="primary-btn" onclick="joinGame()">JOIN GAME</button>
+    </div>
+
+    <!-- Connected Contestant Shell -->
+    <div id="playerShell" class="hidden">
+        <div class="top-bar">
+            <div class="name-group">
+                <strong id="playerLabel">Player</strong>
+                <span id="controlBadge" class="control-pill hidden">Your board</span>
+            </div>
+            <span id="playerScoreLabel" class="score-pill">$0</span>
+        </div>
+
+        <!-- Regular Rounds: Buzzer -->
+        <div id="buzzerView">
+            <button id="buzzerBtn" class="locked">
+                <span class="btn-main-text">WAIT...</span>
+            </button>
+        </div>
+
+        <!-- Final Gooseopardy: Wager & Answer -->
+        <div id="finalView" class="hidden">
+            <div id="finalWagerBox" class="card hidden">
+                <h2>Final Gooseopardy</h2>
+                <div id="finalCatLabel" class="category-badge">CATEGORY</div>
+                <p id="wagerLimitText" style="font-size: 0.9rem; opacity: 0.85;">Enter your wager ($0 – $0)</p>
+                <input id="finalWagerInput" type="number" min="0" step="1" placeholder="$0">
+                <button id="submitWagerBtn" class="primary-btn" onclick="sendFinalWager()">Lock In Wager</button>
+                <div id="wagerConfirmedMsg" class="status-ok hidden">✓ Wager locked in! Waiting for clue...</div>
+            </div>
+
+            <div id="finalAnswerBox" class="card hidden">
+                <h2>Final Clue</h2>
+                <div id="finalClueText" class="clue-preview">Clue text...</div>
+                <textarea id="finalAnswerInput" rows="3" placeholder="What is..."></textarea>
+                <button id="submitAnswerBtn" class="primary-btn" onclick="sendFinalAnswer()">Submit Answer</button>
+                <div id="answerConfirmedMsg" class="status-ok hidden">✓ Answer submitted! Look at the TV!</div>
+            </div>
+
+            <div id="finalRevealBox" class="card hidden">
+                <h2>Final Reveal</h2>
+                <p style="font-size: 1.1rem; opacity: 0.9;">Watch the main screen for the final results!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        let ws = null;
+        let reconnectTimer = null;
+        let wakeCheckTimer = null;
+
+        let playerId = localStorage.getItem('gooseopardy_pid') || null;
+        let playerName = localStorage.getItem('gooseopardy_name') || '';
+        let hasJoined = Boolean(playerName);
+        let currentScore = 0;
+        let isLockedOut = false;
+        document.getElementById('nameInput').value = playerName;
+
+        // Clock Sync State
+        let clockOffsetMs = 0;
+        let syncSamples = [];
+
+        // Buzzer State
+        const EARLY_PENALTY_MS = 5000;
+        let phase = 'LOCKED';
+        let unlockAtServerMs = 0;
+        let unlockTimer = null;
+        let penaltyUntilMs = 0;
+        let penaltyInterval = null;
+
+        const btn = document.getElementById('buzzerBtn');
+
+        function serverNow() {
+            return performance.now() + clockOffsetMs;
+        }
+
+        function isPenalized() {
+            return performance.now() < penaltyUntilMs;
+        }
+
+        function clearPenalty() {
+            clearInterval(penaltyInterval);
+            penaltyInterval = null;
+            penaltyUntilMs = 0;
+        }
+
+        function restorePostPenaltyVisual() {
+            if (isLockedOut) {
+                setVisualState('locked', 'LOCKED OUT', 'Already answered this clue');
+            } else if (phase === 'OPEN') {
+                setVisualState('open', 'BUZZ!');
+            } else if (phase === 'SCHEDULED') {
+                setVisualState('locked', 'GET READY...');
+            } else if (phase === 'LOCKED') {
+                setVisualState('locked', 'WAIT...');
+            }
+        }
+
+        function startEarlyPenalty() {
+            clearInterval(penaltyInterval);
+            penaltyUntilMs = performance.now() + EARLY_PENALTY_MS;
+            if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+
+            const updateCountdown = () => {
+                const remainingMs = penaltyUntilMs - performance.now();
+                if (remainingMs <= 0) {
+                    clearPenalty();
+                    restorePostPenaltyVisual();
+                    return;
+                }
+                const secs = Math.ceil(remainingMs / 1000);
+                setVisualState('penalized', 'TOO EARLY!', `Locked out for ${secs}s`);
+            };
+
+            updateCountdown();
+            penaltyInterval = setInterval(updateCountdown, 100);
+        }
+
+        function sendWS(payload) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                try {
+                    ws.send(JSON.stringify(payload));
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+            return false;
+        }
+
+        function runClockSync(burstCount = 6) {
+            syncSamples = [];
+            for (let i = 0; i < burstCount; i++) {
+                setTimeout(() => {
+                    sendWS({ type: 'SYNC_REQ', t0: performance.now() });
+                }, i * 80);
+            }
+        }
+
+        function handleSyncResponse(msg) {
+            const t1 = performance.now();
+            const rtt = t1 - msg.t0;
+            const offset = msg.serverNow - (msg.t0 + rtt / 2);
+            syncSamples.push({ rtt, offset });
+
+            const sorted = [...syncSamples].sort((a, b) => a.rtt - b.rtt);
+            const best = sorted.slice(0, Math.max(1, Math.ceil(sorted.length / 2)));
+            clockOffsetMs = best.reduce((sum, s) => sum + s.offset, 0) / best.length;
+        }
+
+        function forceReconnect() {
+            clearTimeout(reconnectTimer);
+            clearTimeout(wakeCheckTimer);
+            if (ws) {
+                ws.onclose = null;
+                try { ws.close(); } catch (e) {}
+                ws = null;
+            }
+            connectWebSocket();
+        }
+
+        function connectWebSocket() {
+            clearTimeout(reconnectTimer);
+            if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+                return;
+            }
+
+            const socket = new WebSocket(`${wsProtocol}//${location.host}/ws`);
+            ws = socket;
+
+            socket.onopen = () => {
+                if (ws !== socket) return;
+                runClockSync(6);
+                if (hasJoined && playerName) {
+                    sendWS({
+                        type: 'JOIN_PLAYER',
+                        playerId,
+                        name: playerName
+                    });
+                } else {
+                    sendWS({ type: 'REQ_STATE' });
+                }
+            };
+
+            socket.onmessage = (event) => {
+                if (ws !== socket) return;
+                clearTimeout(wakeCheckTimer);
+                const msg = JSON.parse(event.data);
+
+                if (msg.type === 'SYNC_RES') {
+                    handleSyncResponse(msg);
+                } else if (msg.type === 'JOINED') {
+                    playerId = msg.playerId;
+                    localStorage.setItem('gooseopardy_pid', playerId);
+                    document.getElementById('playerLabel').textContent = msg.name;
+                    document.getElementById('joinView').classList.add('hidden');
+                    document.getElementById('playerShell').classList.remove('hidden');
+                } else if (msg.type === 'BUZZER_UNLOCK_AT') {
+                    isLockedOut = Array.isArray(msg.lockedOutIds) && msg.lockedOutIds.includes(playerId);
+                    document.getElementById('finalView').classList.add('hidden');
+                    document.getElementById('buzzerView').classList.remove('hidden');
+                    scheduleUnlock(msg.unlockAt);
+                } else if (msg.type === 'STATE_UPDATE') {
+                    const me = (msg.players || []).find(p => p.id === playerId);
+                    if (me) {
+                        currentScore = me.score;
+                        isLockedOut = Boolean(me.lockedOut);
+                        document.getElementById('playerScoreLabel').textContent =
+                            currentScore < 0 ? `-$${Math.abs(currentScore)}` : `$${currentScore}`;
+                        document.getElementById('controlBadge').classList.toggle('hidden', !me.hasControl);
+                    }
+
+                    const stateStr = String(msg.state || '').toUpperCase();
+                    if (stateStr.startsWith('FINAL_')) {
+                        clearTimeout(unlockTimer);
+                        clearPenalty();
+                        phase = 'LOCKED';
+                        document.getElementById('buzzerView').classList.add('hidden');
+                        document.getElementById('finalView').classList.remove('hidden');
+                        renderFinalScreen({ ...msg, state: stateStr }, me);
+                        return;
+                    }
+
+                    document.getElementById('finalView').classList.add('hidden');
+                    document.getElementById('buzzerView').classList.remove('hidden');
+
+                    if (stateStr === 'LOCKED') {
+                        clearTimeout(unlockTimer);
+                        phase = 'LOCKED';
+                        if (!isPenalized()) {
+                            setVisualState('locked', isLockedOut ? 'LOCKED OUT' : 'WAIT...');
+                        }
+                    } else if (stateStr === 'OPEN') {
+                        scheduleUnlock(msg.unlockAt);
+                    } else if (stateStr === 'JUDGING') {
+                        clearTimeout(unlockTimer);
+                        clearPenalty();
+                        phase = 'DONE';
+                        const winner = msg.results[0];
+                        const myResult = msg.results.find(r => r.playerId === playerId);
+
+                        if (winner && winner.playerId === playerId) {
+                            setVisualState('buzzed', 'YOUR TURN!', 'Answer out loud');
+                        } else if (winner && myResult) {
+                            setVisualState(
+                                'lost',
+                                `${winner.name} buzzed first`,
+                                `You were ${Math.round(myResult.deltaMs)} ms slower`
+                            );
+                        } else if (winner) {
+                            setVisualState('lost', `${winner.name} buzzed first`);
+                        }
+                    }
+                }
+            };
+
+            socket.onclose = () => {
+                if (ws !== socket) return;
+                clearTimeout(wakeCheckTimer);
+                if (hasJoined && !isPenalized()) {
+                    setVisualState('locked', 'RECONNECTING...');
+                }
+                reconnectTimer = setTimeout(connectWebSocket, 1000);
+            };
+        }
+
+        /* --- Sleep / Wake & Zombie-Socket Watchdog --- */
+        function handleResume() {
+            if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+                forceReconnect();
+                return;
+            }
+            if (ws.readyState === WebSocket.OPEN) {
+                runClockSync(5);
+                const ok = hasJoined && playerName
+                    ? sendWS({ type: 'JOIN_PLAYER', playerId, name: playerName })
+                    : sendWS({ type: 'REQ_STATE' });
+
+                if (!ok) {
+                    forceReconnect();
+                    return;
+                }
+                clearTimeout(wakeCheckTimer);
+                wakeCheckTimer = setTimeout(forceReconnect, 1500);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                handleResume();
+            }
+        });
+        window.addEventListener('pageshow', handleResume);
+        window.addEventListener('focus', handleResume);
+        window.addEventListener('online', handleResume);
+
+        function joinGame() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (!name) return;
+            playerName = name;
+            hasJoined = true;
+            localStorage.setItem('gooseopardy_name', name);
+
+            if (!sendWS({ type: 'JOIN_PLAYER', playerId, name: playerName })) {
+                forceReconnect();
+            }
+        }
+
+        function setVisualState(cssClass, mainText, subText = '') {
+            btn.className = cssClass;
+            btn.innerHTML = `<span class="btn-main-text">${escapeHtml(mainText)}</span>` +
+                (subText ? `<span class="btn-sub-text">${escapeHtml(subText)}</span>` : '');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        function scheduleUnlock(unlockAt) {
+            clearTimeout(unlockTimer);
+            if (isLockedOut) {
+                phase = 'LOCKED';
+                if (!isPenalized()) {
+                    setVisualState('locked', 'LOCKED OUT', 'Already answered this clue');
+                }
+                return;
+            }
+            unlockAtServerMs = unlockAt;
+            const delayMs = unlockAtServerMs - serverNow();
+
+            if (delayMs <= 0) {
+                phase = 'OPEN';
+                if (!isPenalized()) {
+                    setVisualState('open', 'BUZZ!');
+                }
+                return;
+            }
+
+            phase = 'SCHEDULED';
+            if (!isPenalized()) {
+                setVisualState('locked', 'GET READY...');
+            }
+            unlockTimer = setTimeout(() => {
+                if (phase === 'SCHEDULED' && !isLockedOut) {
+                    phase = 'OPEN';
+                    if (!isPenalized()) {
+                        setVisualState('open', 'BUZZ!');
+                    }
+                }
+            }, delayMs);
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            const tapLocal = performance.now();
+            const tapServer = tapLocal + clockOffsetMs;
+
+            if (isLockedOut || phase === 'BUZZED' || phase === 'DONE') return;
+            if (tapLocal < penaltyUntilMs) return;
+
+            if (phase === 'LOCKED' || phase === 'SCHEDULED' || tapServer < unlockAtServerMs) {
+                startEarlyPenalty();
+                return;
+            }
+
+            const reactionMs = tapServer - unlockAtServerMs;
+            phase = 'BUZZED';
+            setVisualState('buzzed', 'BUZZED!');
+            if (navigator.vibrate) navigator.vibrate(40);
+
+            sendWS({ type: 'BUZZ', reactionMs });
+        });
+
+        /* --- Final Gooseopardy Actions --- */
+        function sendFinalWager() {
+            const maxWager = Math.max(currentScore, 1000);
+            let val = parseInt(document.getElementById('finalWagerInput').value, 10);
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > maxWager) val = maxWager;
+            document.getElementById('finalWagerInput').value = val;
+
+            sendWS({ type: 'FINAL_WAGER', wager: val });
+            document.getElementById('wagerConfirmedMsg').classList.remove('hidden');
+        }
+
+        function sendFinalAnswer() {
+            const ans = document.getElementById('finalAnswerInput').value.trim();
+            sendWS({ type: 'FINAL_ANSWER', answer: ans });
+            document.getElementById('answerConfirmedMsg').classList.remove('hidden');
+        }
+
+        function renderFinalScreen(msg, me) {
+            document.getElementById('buzzerView').classList.add('hidden');
+            document.getElementById('finalView').classList.remove('hidden');
+
+            const wagerBox = document.getElementById('finalWagerBox');
+            const answerBox = document.getElementById('finalAnswerBox');
+            const revealBox = document.getElementById('finalRevealBox');
+
+            wagerBox.classList.add('hidden');
+            answerBox.classList.add('hidden');
+            revealBox.classList.add('hidden');
+
+            if (msg.state === 'FINAL_WAGER') {
+                wagerBox.classList.remove('hidden');
+                document.getElementById('finalCatLabel').textContent = msg.finalCategory || 'FINAL GOOSEOPARDY';
+                const maxWager = Math.max(currentScore, 1000);
+                document.getElementById('wagerLimitText').textContent = `Enter your wager ($0 – $${maxWager})`;
+                document.getElementById('finalWagerInput').max = maxWager;
+                if (me && me.finalWager !== null) {
+                    document.getElementById('wagerConfirmedMsg').classList.remove('hidden');
+                } else {
+                    document.getElementById('wagerConfirmedMsg').classList.add('hidden');
+                }
+            } else if (msg.state === 'FINAL_CLUE') {
+                answerBox.classList.remove('hidden');
+                document.getElementById('finalClueText').textContent = msg.finalQuestion || '';
+                if (me && me.finalAnswer !== null) {
+                    document.getElementById('answerConfirmedMsg').classList.remove('hidden');
+                } else {
+                    document.getElementById('answerConfirmedMsg').classList.add('hidden');
+                }
+            } else if (msg.state === 'FINAL_REVEAL') {
+                revealBox.classList.remove('hidden');
+            }
+        }
+
+        connectWebSocket();
+        setInterval(() => {
+            if (document.visibilityState === 'visible') {
+                runClockSync(3);
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
