@@ -84,7 +84,7 @@ function renderGrid(type) {
     const container = document.getElementById('gridContainer');
     container.innerHTML = '';
     const fragment = document.createDocumentFragment();
-    const multiplier = type === 'double' ? 200 : 100;
+    const multiplier = type === 'double' ? 400 : 200;
 
     gameData[type].forEach((cat, catIdx) => {
         const col = document.createElement('div');
